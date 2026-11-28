@@ -1,49 +1,148 @@
+/* エディター全体 */
 .editor {
     width: 100%;
     min-height: 100vh;
     background: #111827;
     color: #f1f5f9;
     font-family: sans-serif;
+    box-sizing: border-box;
 }
 
+* {
+    box-sizing: border-box;
+}
+
+/* ヘッダー */
 .editor-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px;
+    padding: 15px 20px;
     background: #1e293b;
+    gap: 12px;
 }
 
+/* 作業スペース */
 .editor-workspace {
     display: grid;
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 240px minmax(0, 1fr);
     min-height: calc(100vh - 60px);
 }
 
+/* 左側メニュー */
 .editor-sidebar {
     padding: 15px;
     background: #1e293b;
 }
 
+.editor-sidebar button {
+    padding: 12px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* メイン画面 */
 .editor-main {
     padding: 20px;
+    min-width: 0;
 }
 
+/* 各パネル */
 .editor-panel {
     background: #263449;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 18px;
 }
 
+/* 入力欄 */
+.editor-panel input,
+.editor-panel textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.editor-panel textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* プレビュー */
+.novel-preview {
+    background: #18202d;
+    padding: 20px;
+    border-radius: 8px;
+    min-height: 180px;
+    overflow-wrap: anywhere;
+}
+
+#preview-scene-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#preview-scene-text {
+    white-space: pre-wrap;
+    line-height: 1.8;
+}
+
+/* スマートフォン */
 @media (max-width: 600px) {
+    .editor-header {
+        padding: 12px;
+    }
+
+    .editor-header h2 {
+        font-size: 22px;
+    }
+
     .editor-workspace {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
     }
 
     .editor-sidebar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
+        display: block;
+        padding: 15px;
+    }
+
+    .editor-sidebar h3 {
+        margin-top: 5px;
+    }
+
+    .editor-sidebar > button {
+        width: auto;
+        min-width: 130px;
+    }
+
+    #scene-list button {
+        width: 100%;
+        text-align: left;
+    }
+
+    .editor-main {
+        padding: 12px;
+    }
+
+    .editor-panel {
+        padding: 16px;
+    }
+
+    .editor-panel h3 {
+        font-size: 20px;
+    }
+
+    .editor-panel input,
+    .editor-panel textarea {
+        font-size: 16px;
     }
 }
