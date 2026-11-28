@@ -1,0 +1,49 @@
+.editor {
+    width: 100%;
+    min-height: 100vh;
+    background: #111827;
+    color: #f1f5f9;
+    font-family: sans-serif;
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #1e293b;
+}
+
+.editor-workspace {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 60px);
+}
+
+.editor-sidebar {
+    padding: 15px;
+    background: #1e293b;
+}
+
+.editor-main {
+    padding: 20px;
+}
+
+.editor-panel {
+    background: #263449;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    .editor-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
