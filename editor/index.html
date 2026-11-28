@@ -22,10 +22,21 @@
         </aside>
 
         <main class="editor-main">
-            <section class="editor-panel">
-                <h3>シーン編集</h3>
-                <p>シーンを選択してください。</p>
-            </section>
+ <section class="editor-panel">
+    <h3>シーン編集</h3>
+
+    <label>シーン名</label>
+    <input type="text" id="scene-title"
+        placeholder="シーン名を入力">
+
+    <label>本文</label>
+    <textarea id="scene-text"
+        placeholder="ここに文章を入力"></textarea>
+
+    <button onclick="Editor.updateScene()">
+        変更を反映
+    </button>
+</section>
 
             <section class="editor-panel">
                 <h3>プレビュー</h3>
