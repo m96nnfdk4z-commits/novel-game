@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novel Editor</title>
+    <link rel="stylesheet" href="../css/editor.css">
+</head>
+<body>
+
+<div class="editor">
+    <header class="editor-header">
+        <h2>Novel Editor</h2>
+        <button onclick="Editor.save()">保存</button>
+    </header>
+
+    <div class="editor-workspace">
+        <aside class="editor-sidebar">
+            <h3>プロジェクト</h3>
+            <button onclick="Editor.createScene()">＋ シーン追加</button>
+            <div id="scene-list"></div>
+        </aside>
+
+        <main class="editor-main">
+            <section class="editor-panel">
+                <h3>シーン編集</h3>
+                <p>シーンを選択してください。</p>
+            </section>
+
+            <section class="editor-panel">
+                <h3>プレビュー</h3>
+                <div id="editor-preview">
+                    ここにゲーム画面が表示されます。
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="editor.js"></script>
+</body>
+</html>
