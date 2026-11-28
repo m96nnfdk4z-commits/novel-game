@@ -30,23 +30,40 @@ const Editor = {
         this.selectScene(scene.id);
     },
 
-    renderSceneList() {
-        const list = document.getElementById("scene-list");
-        if (!list) return;
+  renderSceneList() {
+    const list = document.getElementById("scene-list");
+    if (!list) return;
 
-        list.innerHTML = "";
+    list.innerHTML = "";
 
-        this.scenes.forEach(scene => {
-            const button = document.createElement("button");
+    this.scenes.forEach(scene => {
+        const container = document.createElement("div");
+        container.style.display = "flex";
+        container.style.gap = "6px";
+        container.style.marginTop = "8px";
 
-            button.textContent = scene.title;
-            button.style.display = "block";
-            button.style.width = "100%";
-            button.style.marginTop = "8px";
+        const button = document.createElement("button");
+        button.textContent = scene.title;
+        button.style.flex = "1";
 
-            button.onclick = () => {
-                this.selectScene(scene.id);
-            };
+        button.onclick = () => {
+            this.selectScene(scene.id);
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "削除";
+        deleteButton.style.background = "#8b3030";
+        deleteButton.style.color = "white";
+
+        deleteButton.onclick = () => {
+            this.deleteScene(scene.id);
+        };
+
+        container.appendChild(button);
+        container.appendChild(deleteButton);
+        list.appendChild(container);
+    });
+},
 
             list.appendChild(button);
         });
