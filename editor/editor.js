@@ -1,3 +1,4 @@
+
 // エディターの基本機能
 
 const Editor = {
@@ -30,43 +31,61 @@ const Editor = {
         this.selectScene(scene.id);
     },
 
-  renderSceneList() {
-    const list = document.getElementById("scene-list");
-    if (!list) return;
+    renderSceneList() {
+        const list = document.getElementById("scene-list");
+        if (!list) return;
 
-    list.innerHTML = "";
+        list.innerHTML = "";
 
-    this.scenes.forEach(scene => {
-        const container = document.createElement("div");
-        container.style.display = "flex";
-        container.style.gap = "6px";
-        container.style.marginTop = "8px";
+        this.scenes.forEach(scene => {
+            const container = document.createElement("div");
+            container.style.display = "flex";
+            container.style.gap = "6px";
+            container.style.marginTop = "8px";
 
-        const button = document.createElement("button");
-        button.textContent = scene.title;
-        button.style.flex = "1";
+            const button = document.createElement("button");
+            button.textContent = scene.title;
+            button.style.flex = "1";
 
-        button.onclick = () => {
-            this.selectScene(scene.id);
-        };
+            button.onclick = () => {
+                this.selectScene(scene.id);
+            };
 
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "削除";
-        deleteButton.style.background = "#8b3030";
-        deleteButton.style.color = "white";
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "削除";
+            deleteButton.style.background = "#8b3030";
+            deleteButton.style.color = "white";
 
-        deleteButton.onclick = () => {
-            this.deleteScene(scene.id);
-        };
+            deleteButton.onclick = () => {
+                this.deleteScene(scene.id);
+            };
 
-        container.appendChild(button);
-        container.appendChild(deleteButton);
-        list.appendChild(container);
-    });
-},
-
-            list.appendChild(button);
+            container.appendChild(button);
+            container.appendChild(deleteButton);
+            list.appendChild(container);
         });
+    },
+
+    deleteScene(id) {
+        if (this.scenes.length <= 1) {
+            alert("最後のシーンは削除できません。");
+            return;
+        }
+
+        if (!confirm("このシーンを削除しますか？")) {
+            return;
+        }
+
+        this.scenes = this.scenes.filter(
+            scene => scene.id !== id
+        );
+
+        this.save();
+        this.renderSceneList();
+
+        if (this.currentSceneId === id) {
+            this.selectScene(this.scenes[0].id);
+        }
     },
 
     selectScene(id) {
@@ -80,33 +99,38 @@ const Editor = {
 
         document.getElementById("scene-text").value =
             scene.text || "";
+
+        document.getElementById("preview-scene-title").textContent =
+            scene.title;
+
+        document.getElementById("preview-scene-text").textContent =
+            scene.text || "";
     },
 
-  updateScene() {
-    const scene = this.scenes.find(
-        s => s.id === this.currentSceneId
-    );
+    updateScene() {
+        const scene = this.scenes.find(
+            s => s.id === this.currentSceneId
+        );
 
-    if (!scene) return;
+        if (!scene) return;
 
-    scene.title =
-        document.getElementById("scene-title").value;
+        scene.title =
+            document.getElementById("scene-title").value;
 
-    scene.text =
-        document.getElementById("scene-text").value;
+        scene.text =
+            document.getElementById("scene-text").value;
 
-    // プレビューを更新
-    document.getElementById("preview-scene-title").textContent =
-        scene.title;
+        this.save();
+        this.renderSceneList();
 
-    document.getElementById("preview-scene-text").textContent =
-        scene.text;
+        document.getElementById("preview-scene-title").textContent =
+            scene.title;
 
-    this.save();
-    this.renderSceneList();
+        document.getElementById("preview-scene-text").textContent =
+            scene.text;
 
-    alert("シーンを保存しました！");
-},
+        alert("シーンを保存しました！");
+    },
 
     save() {
         localStorage.setItem(
