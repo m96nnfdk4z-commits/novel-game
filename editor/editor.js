@@ -65,24 +65,31 @@ const Editor = {
             scene.text || "";
     },
 
-    updateScene() {
-        const scene = this.scenes.find(
-            s => s.id === this.currentSceneId
-        );
+  updateScene() {
+    const scene = this.scenes.find(
+        s => s.id === this.currentSceneId
+    );
 
-        if (!scene) return;
+    if (!scene) return;
 
-        scene.title =
-            document.getElementById("scene-title").value;
+    scene.title =
+        document.getElementById("scene-title").value;
 
-        scene.text =
-            document.getElementById("scene-text").value;
+    scene.text =
+        document.getElementById("scene-text").value;
 
-        this.save();
-        this.renderSceneList();
+    // プレビューを更新
+    document.getElementById("preview-scene-title").textContent =
+        scene.title;
 
-        alert("シーンを保存しました！");
-    },
+    document.getElementById("preview-scene-text").textContent =
+        scene.text;
+
+    this.save();
+    this.renderSceneList();
+
+    alert("シーンを保存しました！");
+},
 
     save() {
         localStorage.setItem(
