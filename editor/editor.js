@@ -5,6 +5,8 @@ const Editor = {
     scenes: [],
 
     init() {
+        this.load();
+        this.renderSceneList();
         console.log("Novel Editor initialized");
     },
 
@@ -16,7 +18,26 @@ const Editor = {
         };
 
         this.scenes.push(scene);
-        return scene;
+        this.renderSceneList();
+        this.save();
+    },
+
+    renderSceneList() {
+        const list = document.getElementById("scene-list");
+
+        if (!list) return;
+
+        list.innerHTML = "";
+
+        this.scenes.forEach((scene) => {
+            const button = document.createElement("button");
+            button.textContent = scene.title;
+            button.style.display = "block";
+            button.style.width = "100%";
+            button.style.marginTop = "8px";
+
+            list.appendChild(button);
+        });
     },
 
     save() {
@@ -36,3 +57,4 @@ const Editor = {
 };
 
 window.Editor = Editor;
+Editor.init();
