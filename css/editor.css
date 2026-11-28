@@ -146,3 +146,31 @@
         font-size: 16px;
     }
 }
+/* シーン一覧のボタン調整 */
+#scene-list > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+#scene-list > div > button {
+    box-sizing: border-box;
+    height: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+/* 削除ボタンだけ小さく固定 */
+#scene-list > div > button:last-child {
+    flex: 0 0 56px;
+    width: 56px;
+    min-width: 56px;
+    max-width: 56px;
+    height: 40px;
+    min-height: 40px;
+    padding: 4px;
+    font-size: 12px;
+}
