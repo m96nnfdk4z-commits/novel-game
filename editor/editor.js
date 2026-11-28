@@ -55,6 +55,10 @@ const Editor = {
             deleteButton.textContent = "削除";
             deleteButton.style.background = "#8b3030";
             deleteButton.style.color = "white";
+            deleteButton.style.flex = "0 0 55px";
+            deleteButton.style.width = "55px";
+            deleteButton.style.padding = "8px 4px";
+            deleteButton.style.fontSize = "13px";
 
             deleteButton.onclick = () => {
                 this.deleteScene(scene.id);
