@@ -47,6 +47,9 @@ const Editor = {
             button.textContent = scene.title;
             button.style.flex = "1";
             button.dataset.sceneId = scene.id;
+            if (scene.id === this.currentSceneId) {
+    button.classList.add("active");
+}
 
             button.onclick = () => {
                 this.selectScene(scene.id);
