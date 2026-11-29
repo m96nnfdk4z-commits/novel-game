@@ -46,6 +46,7 @@ const Editor = {
             const button = document.createElement("button");
             button.textContent = scene.title;
             button.style.flex = "1";
+            button.dataset.sceneId = scene.id;
 
             button.onclick = () => {
                 this.selectScene(scene.id);
