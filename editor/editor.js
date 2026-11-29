@@ -143,6 +143,27 @@ const Editor = {
         );
     },
 
+    exportScenario() {
+        const scenario = this.scenes.map(scene => ({
+            name: scene.title,
+            text: scene.text || ""
+        }));
+
+        const blob = new Blob(
+            [JSON.stringify(scenario, null, 2)],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "scenario01.json";
+        link.click();
+
+        URL.revokeObjectURL(url);
+    },
+    
 load() {
     const data = localStorage.getItem(
         "novel_editor_scenes"
