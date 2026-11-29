@@ -53,7 +53,6 @@ const Editor = {
     button.style.color = "white";
     button.style.fontWeight = "bold";
 }
-}
 
             button.onclick = () => {
                 this.selectScene(scene.id);
