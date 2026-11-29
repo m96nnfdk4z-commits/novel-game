@@ -143,15 +143,39 @@ const Editor = {
         );
     },
 
-    load() {
-        const data = localStorage.getItem(
-            "novel_editor_scenes"
+load() {
+    const data = localStorage.getItem(
+        "novel_editor_scenes"
+    );
+
+    if (!data) {
+        this.scenes = [];
+        return;
+    }
+
+    try {
+        const parsed = JSON.parse(data);
+
+        if (!Array.isArray(parsed)) {
+            throw new Error("保存データの形式が不正です。");
+        }
+
+        this.scenes = parsed;
+
+    } catch (error) {
+        console.error("保存データの読み込みに失敗:", error);
+
+        // 壊れたデータをバックアップ
+        localStorage.setItem(
+            "novel_editor_scenes_backup",
+            data
         );
 
-        if (data) {
-            this.scenes = JSON.parse(data);
-        }
+        this.scenes = [];
+
+        alert("保存データに問題があったため、新しいシーンで起動します。");
     }
+}
 };
 
 window.Editor = Editor;
