@@ -101,6 +101,7 @@ const Editor = {
         if (!scene) return;
 
         this.currentSceneId = id;
+        this.renderSceneList();
 
         document.getElementById("scene-title").value =
             scene.title;
