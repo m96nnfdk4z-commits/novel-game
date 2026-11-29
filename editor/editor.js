@@ -47,8 +47,12 @@ const Editor = {
             button.textContent = scene.title;
             button.style.flex = "1";
             button.dataset.sceneId = scene.id;
-            if (scene.id === this.currentSceneId) {
-    button.classList.add("active");
+            if (String(scene.id) === String(this.currentSceneId)) {
+    button.style.background = "#2563eb";
+    button.style.border = "2px solid #93c5fd";
+    button.style.color = "white";
+    button.style.fontWeight = "bold";
+}
 }
 
             button.onclick = () => {
