@@ -147,6 +147,18 @@
     }
 }
 
+/* 削除ボタンだけ小さく固定 */
+#scene-list > div > button:last-child {
+    flex: 0 0 56px;
+    width: 56px;
+    min-width: 56px;
+    max-width: 56px;
+    height: 40px;
+    min-height: 40px;
+    padding: 4px;
+    font-size: 12px;
+}
+
 /* シーン一覧 */
 #scene-list {
     margin-top: 12px;
@@ -208,16 +220,4 @@
     #scene-list > div > button:last-child {
         height: 44px;
     }
-}
-
-/* 削除ボタンだけ小さく固定 */
-#scene-list > div > button:last-child {
-    flex: 0 0 56px;
-    width: 56px;
-    min-width: 56px;
-    max-width: 56px;
-    height: 40px;
-    min-height: 40px;
-    padding: 4px;
-    font-size: 12px;
 }
