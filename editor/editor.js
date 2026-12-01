@@ -85,7 +85,9 @@ const Editor = {
                 this.deleteScene(scene.id);
             };
 
+            container.appendChild(upButton);
             container.appendChild(button);
+            container.appendChild(downButton);
             container.appendChild(deleteButton);
             list.appendChild(container);
         });
