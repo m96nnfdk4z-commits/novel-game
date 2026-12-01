@@ -77,6 +77,25 @@ const Editor = {
         });
     },
 
+moveScene(id, direction) {
+    const index = this.scenes.findIndex(
+        scene => scene.id === id
+    );
+
+    const newIndex = index + direction;
+
+    if (newIndex < 0 || newIndex >= this.scenes.length) {
+        return;
+    }
+
+    const temp = this.scenes[index];
+    this.scenes[index] = this.scenes[newIndex];
+    this.scenes[newIndex] = temp;
+
+    this.save();
+    this.renderSceneList();
+},
+
     deleteScene(id) {
         if (this.scenes.length <= 1) {
             alert("最後のシーンは削除できません。");
