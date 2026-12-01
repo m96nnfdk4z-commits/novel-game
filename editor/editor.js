@@ -60,14 +60,16 @@ const Editor = {
 
             const upButton = document.createElement("button");
             upButton.textContent = "↑";
-            upButton.style.width = "36px";
+            upButton.style.width = "55px";
+            upButton.style.flex = "0 0 55px";
             upButton.onclick = () => {
                 this.moveScene(scene.id, -1);
             };
 
             const downButton = document.createElement("button");
             downButton.textContent = "↓";
-            downButton.style.width = "36px";
+            downButton.style.width = "55px";
+            downButton.style.flex = "0 0 55px";
             downButton.onclick = () => {
                 this.moveScene(scene.id, 1);
             };
