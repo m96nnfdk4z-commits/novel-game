@@ -58,6 +58,20 @@ const Editor = {
                 this.selectScene(scene.id);
             };
 
+            const upButton = document.createElement("button");
+            upButton.textContent = "↑";
+            upButton.style.width = "36px";
+            upButton.onclick = () => {
+                this.moveScene(scene.id, -1);
+            };
+
+            const downButton = document.createElement("button");
+            downButton.textContent = "↓";
+            downButton.style.width = "36px";
+            downButton.onclick = () => {
+                this.moveScene(scene.id, 1);
+            };
+            
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "削除";
             deleteButton.style.background = "#8b3030";
