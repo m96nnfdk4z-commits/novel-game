@@ -18,9 +18,20 @@ const Editor = {
     },
 
     createScene() {
-                this.selectScene(scene.id);
+        const scene = {
+            id: Date.now(),
+            title: "新しいシーン",
+            text: "",
+            commands: []
+        };
+
+        this.scenes.push(scene);
+        this.save();
+        this.renderSceneList();
+        this.selectScene(scene.id);
     },
-            duplicateScene(id) {
+
+    duplicateScene(id) {
         const original = this.scenes.find(
             scene => scene.id === id
         );
@@ -42,12 +53,6 @@ const Editor = {
         this.save();
         this.renderSceneList();
         this.selectScene(copy.id);
-    },
-
-        this.scenes.push(scene);
-        this.save();
-        this.renderSceneList();
-        this.selectScene(scene.id);
     },
 
     renderSceneList() {
