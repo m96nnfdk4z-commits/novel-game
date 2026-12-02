@@ -18,12 +18,8 @@ const Editor = {
     },
 
     createScene() {
-        const scene = {
-            id: Date.now(),
-            title: "新しいシーン",
-            text: "",
-            commands: []
-        };
+                this.selectScene(scene.id);
+    },
             duplicateScene(id) {
         const original = this.scenes.find(
             scene => scene.id === id
