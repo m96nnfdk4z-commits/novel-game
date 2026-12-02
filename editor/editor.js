@@ -120,6 +120,7 @@ const Editor = {
             container.appendChild(upButton);
             container.appendChild(button);
             container.appendChild(downButton);
+            container.appendChild(duplicateButton);
             container.appendChild(deleteButton);
             list.appendChild(container);
         });
