@@ -97,7 +97,13 @@ const Editor = {
             downButton.onclick = () => {
                 this.moveScene(scene.id, 1);
             };
-            
+            const duplicateButton = document.createElement("button");
+            duplicateButton.textContent = "複製";
+            duplicateButton.style.width = "55px";
+            duplicateButton.style.flex = "0 0 55px";
+            duplicateButton.onclick = () => {
+                this.duplicateScene(scene.id);
+            };
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "削除";
             deleteButton.style.background = "#8b3030";
