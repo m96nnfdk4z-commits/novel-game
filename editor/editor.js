@@ -24,6 +24,29 @@ const Editor = {
             text: "",
             commands: []
         };
+            duplicateScene(id) {
+        const original = this.scenes.find(
+            scene => scene.id === id
+        );
+
+        if (!original) return;
+
+        const copy = {
+            ...original,
+            id: Date.now(),
+            title: original.title + "（コピー）"
+        };
+
+        const index = this.scenes.findIndex(
+            scene => scene.id === id
+        );
+
+        this.scenes.splice(index + 1, 0, copy);
+
+        this.save();
+        this.renderSceneList();
+        this.selectScene(copy.id);
+    },
 
         this.scenes.push(scene);
         this.save();
