@@ -180,6 +180,8 @@ moveScene(id, direction) {
 
         document.getElementById("scene-text").value =
             scene.text || "";
+        document.getElementById("scene-background").value =
+            scene.background || "";
 
         document.getElementById("preview-scene-title").textContent =
             scene.title;
