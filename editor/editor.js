@@ -22,6 +22,7 @@ const Editor = {
             id: Date.now(),
             title: "新しいシーン",
             text: "",
+            background: "",
             commands: []
         };
 
