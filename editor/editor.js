@@ -194,7 +194,7 @@ moveScene(id, direction) {
                 : "none";
     },
 
-    updateScene() {
+      updateScene() {
         const scene = this.scenes.find(
             s => s.id === this.currentSceneId
         );
@@ -203,14 +203,13 @@ moveScene(id, direction) {
 
         scene.title =
             document.getElementById("scene-title").value;
+
         scene.text =
-            document.getElementById("preview-background").style.backgroundImage =
-            scene.background
-                ? `url("${scene.background}")`
-                : "none";
             document.getElementById("scene-text").value;
+
         scene.background =
             document.getElementById("scene-background").value;
+
         this.save();
         this.renderSceneList();
 
@@ -219,6 +218,11 @@ moveScene(id, direction) {
 
         document.getElementById("preview-scene-text").textContent =
             scene.text;
+
+        document.getElementById("preview-background").style.backgroundImage =
+            scene.background
+                ? `url("${scene.background}")`
+                : "none";
 
         alert("シーンを保存しました！");
     },
