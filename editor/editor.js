@@ -188,6 +188,10 @@ moveScene(id, direction) {
 
         document.getElementById("preview-scene-text").textContent =
             scene.text || "";
+        document.getElementById("preview-background").style.backgroundImage =
+            scene.background
+                ? `url("${scene.background}")`
+                : "none";
     },
 
     updateScene() {
