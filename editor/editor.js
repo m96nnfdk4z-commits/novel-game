@@ -203,8 +203,11 @@ moveScene(id, direction) {
 
         scene.title =
             document.getElementById("scene-title").value;
-
         scene.text =
+            document.getElementById("preview-background").style.backgroundImage =
+            scene.background
+                ? `url("${scene.background}")`
+                : "none";
             document.getElementById("scene-text").value;
         scene.background =
             document.getElementById("scene-background").value;
