@@ -23,6 +23,7 @@ const Editor = {
             title: "新しいシーン",
             text: "",
             background: "",
+            character: "",
             commands: []
         };
 
