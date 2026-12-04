@@ -61,6 +61,18 @@ function showDialogue() {
     endScenario();
     return;
   }
+  
+  const backgroundElement =
+    document.getElementById("background");
+
+backgroundElement.style.backgroundImage =
+    line.background
+        ? `url("${line.background}")`
+        : "none";
+
+backgroundElement.style.backgroundSize = "cover";
+backgroundElement.style.backgroundPosition = "center";
+backgroundElement.style.backgroundRepeat = "no-repeat";
 
   speakerElement.textContent = line.name || "";
   dialogueElement.textContent = "";
