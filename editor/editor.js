@@ -195,6 +195,10 @@ moveScene(id, direction) {
             scene.background
                 ? `url("${scene.background}")`
                 : "none";
+        document.getElementById("preview-character").style.backgroundImage =
+            scene.character
+        ? `url("${scene.character}")`
+        : "none";
     },
 
       updateScene() {
