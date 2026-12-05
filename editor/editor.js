@@ -212,7 +212,8 @@ moveScene(id, direction) {
 
         scene.background =
             document.getElementById("scene-background").value;
-
+        scene.character =
+            document.getElementById("scene-character").value;
         this.save();
         this.renderSceneList();
 
