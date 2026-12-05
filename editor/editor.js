@@ -242,7 +242,7 @@ exportScenario() {
     const scenario = this.scenes.map(scene => ({
         name: scene.title,
         text: scene.text || "",
-        background: (scene.background || "").replace(/^\.\.\//, "")
+        background: (scene.background || "").replace(/^\.\.\//, ""),
         character: (scene.character || "").replace(/^\.\.\//, "")
     }));
 
