@@ -243,6 +243,7 @@ exportScenario() {
         name: scene.title,
         text: scene.text || "",
         background: (scene.background || "").replace(/^\.\.\//, "")
+        character: (scene.character || "").replace(/^\.\.\//, "")
     }));
 
     const blob = new Blob(
