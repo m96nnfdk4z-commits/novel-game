@@ -239,3 +239,13 @@
     background-repeat: no-repeat;
     border-radius: 8px;
 }
+
+/* キャラクタープレビュー */
+#preview-character {
+    width: 100%;
+    height: 220px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-bottom: 15px;
+}
