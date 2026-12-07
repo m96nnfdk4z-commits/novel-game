@@ -85,14 +85,6 @@ function showDialogue() {
   characterElement.style.backgroundSize = "contain";
   characterElement.style.backgroundPosition = "center bottom";
   characterElement.style.backgroundRepeat = "no-repeat";
-  
-    line.background
-        ? `url("${line.background}")`
-        : "none";
-
-backgroundElement.style.backgroundSize = "cover";
-backgroundElement.style.backgroundPosition = "center";
-backgroundElement.style.backgroundRepeat = "no-repeat";
 
   speakerElement.textContent = line.name || "";
   dialogueElement.textContent = "";
