@@ -65,18 +65,27 @@ function showDialogue() {
   const backgroundElement =
     document.getElementById("background");
 
-backgroundElement.style.backgroundImage =
-const characterElement =
+  backgroundElement.style.backgroundImage =
+    line.background
+      ? `url("${line.background}")`
+      : "none";
+
+  backgroundElement.style.backgroundSize = "cover";
+  backgroundElement.style.backgroundPosition = "center";
+  backgroundElement.style.backgroundRepeat = "no-repeat";
+
+  const characterElement =
     document.getElementById("characters");
 
-characterElement.style.backgroundImage =
+  characterElement.style.backgroundImage =
     line.character
-        ? `url("${line.character}")`
-        : "none";
+      ? `url("${line.character}")`
+      : "none";
 
-characterElement.style.backgroundSize = "contain";
-characterElement.style.backgroundPosition = "center bottom";
-characterElement.style.backgroundRepeat = "no-repeat";
+  characterElement.style.backgroundSize = "contain";
+  characterElement.style.backgroundPosition = "center bottom";
+  characterElement.style.backgroundRepeat = "no-repeat";
+  
     line.background
         ? `url("${line.background}")`
         : "none";
