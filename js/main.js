@@ -66,6 +66,17 @@ function showDialogue() {
     document.getElementById("background");
 
 backgroundElement.style.backgroundImage =
+const characterElement =
+    document.getElementById("characters");
+
+characterElement.style.backgroundImage =
+    line.character
+        ? `url("${line.character}")`
+        : "none";
+
+characterElement.style.backgroundSize = "contain";
+characterElement.style.backgroundPosition = "center bottom";
+characterElement.style.backgroundRepeat = "no-repeat";
     line.background
         ? `url("${line.background}")`
         : "none";
