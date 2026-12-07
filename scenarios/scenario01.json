@@ -2,7 +2,8 @@
   {
     "name": "竹取の翁",
     "text": "今は昔竹取の翁といふもの\nありけり",
-    "background": "assets/background/room_20261203134853.png"
+    "background": "assets/background/room_20261203134853.png",
+    "character": "assets/characters/makaikun_20261207135317.png"
   },
   {
     "name": "竹取の翁（コピー）",
