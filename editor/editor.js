@@ -227,6 +227,14 @@ document.getElementById("character-y").value =
             document.getElementById("scene-background").value;
         scene.character =
             document.getElementById("scene-character").value;
+            scene.characterSize =
+    Number(document.getElementById("character-size").value);
+
+scene.characterX =
+    Number(document.getElementById("character-x").value);
+
+scene.characterY =
+    Number(document.getElementById("character-y").value);
         this.save();
         this.renderSceneList();
 
