@@ -188,6 +188,12 @@ moveScene(id, direction) {
             scene.background || "";
             document.getElementById("scene-character").value =
     scene.character || "";
+    document.getElementById("character-size").value =
+    scene.characterSize ?? 90;
+document.getElementById("character-x").value =
+    scene.characterX ?? 50;
+document.getElementById("character-y").value =
+    scene.characterY ?? 100;
 
         document.getElementById("preview-scene-title").textContent =
             scene.title;
