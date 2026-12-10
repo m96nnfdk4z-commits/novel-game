@@ -24,6 +24,9 @@ const Editor = {
             text: "",
             background: "",
             character: "",
+            characterSize: 90,
+            characterX: 50,
+            characterY: 100,
             commands: []
         };
 
